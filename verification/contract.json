@@ -1,0 +1,8 @@
+{
+  "scope": "进程资源统计差分计算器，校验用户态与内核态 CPU 计时单调递增及非负内存驻留集，计算总 CPU 增量与可正可负的 RSS 变化量。",
+  "domain": "枚举 user_us、sys_us 递增/回退与 RSS 增减组合，验证单调性拒绝与 total_cpu_us == d_user + d_sys 恒等式。",
+  "mutant": [
+    "if after.user_us < before.user_us || after.sys_us < before.sys_us",
+    "if after.user_us < before.user_us"
+  ]
+}
