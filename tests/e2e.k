@@ -15,5 +15,11 @@ fn main() {
 
     // 03: identical snapshot yields 0 delta
     assert(proc_usage::usage_delta(s1, s1, d) == 0 && d.total_cpu_us == 0 && d.rss_delta_kb == 0);
+
+    // 04: negative usage counter diagnostic
+    let s_neg = proc_usage::UsageSnap { user_us: -1, sys_us: 0, rss_kb: 0 };
+    let rc_neg = proc_usage::usage_delta(s_neg, s1, d);
+    assert(rc_neg == 1 && proc_usage::usage_diagnostic(rc_neg) == "negative usage counter");
+    assert(proc_usage::usage_diagnostic(0) == "ok");
     print("E2E OK");
 }
