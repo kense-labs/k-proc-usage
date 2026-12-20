@@ -1,4 +1,4 @@
-namespace core;
+namespace proc_usage_core;
 import std;
 
 fn valid_snap(u: i64, s: i64, rss: i64) -> bool {

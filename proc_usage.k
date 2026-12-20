@@ -1,6 +1,6 @@
 namespace proc_usage;
 import std;
-import .internal.core;
+import .internal.proc_usage_core;
 
 struct UsageSnap {
     user_us: i64 = 0,
@@ -23,7 +23,7 @@ fn usage_diagnostic(rc: i64) -> const u8[:] {
 
 fn usage_delta(before: UsageSnap, after: UsageSnap, out: UsageDelta&) -> i64 {
     out = UsageDelta { .. };
-    if !core::valid_snap(before.user_us, before.sys_us, before.rss_kb) || !core::valid_snap(after.user_us, after.sys_us, after.rss_kb) {
+    if !proc_usage_core::valid_snap(before.user_us, before.sys_us, before.rss_kb) || !proc_usage_core::valid_snap(after.user_us, after.sys_us, after.rss_kb) {
         return 1;
     }
     if after.user_us < before.user_us || after.sys_us < before.sys_us {
