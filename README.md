@@ -1,6 +1,6 @@
 # k-proc-usage
 
-K0140 · 资源使用统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0140 · 资源使用统计 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 进程资源统计差分计算器，校验用户态与内核态 CPU 计时单调递增及非负内存驻留集，计算总 CPU 增量与可正可负的 RSS 变化量。
 
@@ -11,7 +11,7 @@ K0140 · 资源使用统计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_usage;`：
 
 ```sh
-k add kense-labs/k-proc-usage --version "^0.1.0"
+k add kense-labs/k-proc-usage --version "^0.1.1"
 k lock
 k audit
 ```

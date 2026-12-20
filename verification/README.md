@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `5774ec1c2a1c8d15a84dc5daf5fe9bf6cfc143de`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e68029befd6f9dec865656a125591946073767ce`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为进程资源统计差分计算器，校验用户态与内核态 CPU 计时单调递增及非负内存驻留集，计算总 CPU 增量与可正可负的 RSS 变化量。
 - [独立判据及枚举](model.k) 生成 18 个观察值，期望为真的有 8 个，为假的有 10 个。
 - 输入边界为枚举 user_us、sys_us 递增/回退与 RSS 增减组合，验证单调性拒绝与 total_cpu_us == d_user + d_sys 恒等式。
