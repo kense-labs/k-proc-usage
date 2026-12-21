@@ -15,13 +15,13 @@ struct UsageDelta {
     rss_delta_kb: i64 = 0,
 }
 
-fn usage_diagnostic(rc: i64) -> const u8[:] {
+inline fn usage_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative usage counter"; }
     return "cpu usage counter regressed";
 }
 
-fn usage_delta(before: UsageSnap, after: UsageSnap, out: UsageDelta&) -> i64 {
+inline fn usage_delta(before: UsageSnap, after: UsageSnap, out: UsageDelta&) -> i64 {
     out = UsageDelta { .. };
     if !proc_usage_core::valid_snap(before.user_us, before.sys_us, before.rss_kb) || !proc_usage_core::valid_snap(after.user_us, after.sys_us, after.rss_kb) {
         return 1;
