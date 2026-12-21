@@ -2,6 +2,11 @@
 
 All notable changes to `k-proc-usage` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `total_cpu_us`, `cpu_permille`, `peak_rss_kb`, `accumulate_delta`, and `exceeds_rss_kb` to complete the `proc_usage` API.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

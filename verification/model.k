@@ -29,4 +29,10 @@ fn main() {
             }
         }
     }
+    let a = proc_usage::UsageSnap { user_us: 250, sys_us: 100, rss_kb: 1600 };
+    var d = proc_usage::UsageDelta { .. };
+    let rc = proc_usage::usage_delta(b, a, d);
+    var acc = proc_usage::UsageDelta { .. };
+    proc_usage::accumulate_delta(acc, d);
+    law(k, true, rc == 0 && proc_usage::total_cpu_us(a) == 350, proc_usage::cpu_permille(acc, 1000) == 200 && proc_usage::peak_rss_kb(b, a) == 1600 && proc_usage::exceeds_rss_kb(a, 1500)); k += 1;
 }

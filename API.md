@@ -3,8 +3,13 @@
 建议导入名为 `proc_usage`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-usage_delta(input, options) -> Result
-usage_diagnostic(error) -> Diagnostic
+usage_delta(before: UsageSnap, after: UsageSnap, out: UsageDelta&) -> i64
+total_cpu_us(snap: UsageSnap) -> i64
+cpu_permille(delta: UsageDelta, wall_us: i64) -> i64
+peak_rss_kb(a: UsageSnap, b: UsageSnap) -> i64
+accumulate_delta(acc: UsageDelta&, step: UsageDelta)
+exceeds_rss_kb(snap: UsageSnap, limit_kb: i64) -> bool
+usage_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
