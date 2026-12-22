@@ -4,5 +4,12 @@
   "mutant": [
     "if after.user_us < before.user_us || after.sys_us < before.sys_us",
     "if after.user_us < before.user_us"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 19,
+    "prefix": 18,
+    "previousFull": 18,
+    "previousSource": "c44f16ed19db2c282cda1fdb9636129e3aa61a59",
+    "preservedRowsSha256": "82ea416de026e286892f7a05bc7514a5ad1cf05efd9ac12d45cf5835438557b4"
+  }
 }
