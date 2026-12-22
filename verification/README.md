@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `c44f16ed19db2c282cda1fdb9636129e3aa61a59`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `46bdc3f6c85da831587fa71ca411ca43420f3f0f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为进程资源统计差分计算器，校验用户态与内核态 CPU 计时单调递增及非负内存驻留集，计算总 CPU 增量与可正可负的 RSS 变化量。
-- [独立判据及枚举](model.k) 生成 18 个观察值，期望为真的有 8 个，为假的有 10 个。
+- [独立判据及枚举](model.k) 生成 19 个观察值，期望为真的有 9 个，为假的有 10 个。
 - 输入边界为枚举 user_us、sys_us 递增/回退与 RSS 增减组合，验证单调性拒绝与 total_cpu_us == d_user + d_sys 恒等式。
-- 契约文件 SHA-256 为 `d1c707fc0825a05384ec84692bed91957d346655d215129ee14e29cb58a61b96`。
+- 契约文件 SHA-256 为 `52efd4be0d3bb3341a190500e64cab2bb041e6a01fc0bac84f7b02998ed05773`。
 
 ## 结果
 
 ```text
-states: 35 generated, 18 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=17 Evaluate=17
-VERDICT: PASS
 states: 37 generated, 19 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=18 Evaluate=18
+VERDICT: PASS
+states: 39 generated, 20 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=19 Evaluate=19
 VERDICT: PASS
 ```
 
